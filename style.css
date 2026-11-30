@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f0f19;
+    color: white;
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+/*  شريط التنقل باستخدام Flexbox */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+
+    padding: 15px 7%;
+    background-color: #151520;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #55bd68;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a:hover {
+    color: #55bd68;
+}
+
+/*  القسم الرئيسي Hero */
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+
+    text-align: center;
+    padding: 100px 20px;
+    background-color: #10101b;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #55bd68;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #cccccc;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #55bd68;
+    color: #101018;
+    padding: 10px 25px;
+    border-radius: 7px;
+    margin: 5px;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #55bd68;
+    border: 1px solid #55bd68;
+}
+
+/* تنسيق الأقسام */
+
+.section {
+    padding: 80px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #55bd68;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #cccccc;
+    margin-bottom: 35px;
+}
+
+/*  المميزات باستخدام CSS Grid */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background-color: #191923;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #30303a;
+}
+
+.feature-card h3 {
+    color: #55bd68;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #cccccc;
+}
+
+/*  آراء العملاء باستخدام Flexbox */
+
+.testimonials {
+    background-color: #151520;
+}
+
+.testimonials-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.testimonial-card {
+    flex: 1 1 260px;
+    background-color: #191923;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #30303a;
+}
+
+.testimonial-card p {
+    margin-bottom: 15px;
+}
+
+.testimonial-card h3 {
+    color: #55bd68;
+}
+
+.testimonial-card span {
+    color: #aaaaaa;
+}
+
+/*  التذييل باستخدام CSS Grid */
+
+.footer {
+    padding: 50px 7% 20px;
+    background-color: #0b0b13;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding-bottom: 30px;
+}
+
+.footer h2,
+.footer h3 {
+    color: #55bd68;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: #cccccc;
+}
+
+.footer a {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.footer a:hover {
+    color: #55bd68;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #30303a;
+    padding-top: 20px;
+    color: #aaaaaa;
+}
+
+/* تصميم متجاوب مع الأجهزة الصغيرة */
+
+@media (max-width: 768px) {
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        padding: 12px 4%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .navbar {
+        flex-direction: column;
+        position: sticky;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+}
